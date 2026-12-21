@@ -32,7 +32,10 @@ public final class DoomVisuals {
         if (event.phase != TickEvent.Phase.END || !(event.player instanceof ServerPlayer player)) return;
         long now = player.level().getGameTime();
         long until = player.getPersistentData().getLong("doom_vfx_until");
-        if (until <= now) return;
+        if (until <= now) {
+            if (player.getPersistentData().getBoolean("doom_mask_active") && now % 5 == 0) aura(player, now);
+            return;
+        }
         int effect = player.getPersistentData().getInt("doom_vfx");
         int age = (int)(now - player.getPersistentData().getLong("doom_vfx_started"));
         // Keep particle traffic bounded while preserving a deliberate animated sequence.
@@ -49,6 +52,19 @@ public final class DoomVisuals {
     private static ServerLevel level(Player p) { return (ServerLevel)p.level(); }
     private static void point(Player p, ParticleOptions type, double x, double y, double z) {
         level(p).sendParticles(type, x, y, z, 1, 0, 0, 0, 0);
+    }
+
+    private static void aura(ServerPlayer p, long tick) {
+        double spin=tick*.12;
+        for(int i=0;i<8;i++) {
+            double a=spin+i*Math.PI/4;
+            double y=p.getY()+1.45+Math.sin(spin*1.7+i)*.18;
+            point(p,i%2==0?GLINT:NEON,p.getX()+Math.cos(a)*.48,y,p.getZ()+Math.sin(a)*.48);
+        }
+        if(tick%10==0) {
+            level(p).sendParticles(ParticleTypes.SOUL_FIRE_FLAME,p.getX(),p.getY()+.9,p.getZ(),4,.24,.55,.24,.015);
+            level(p).sendParticles(ParticleTypes.LARGE_SMOKE,p.getX(),p.getY()+.12,p.getZ(),3,.28,.12,.28,.005);
+        }
     }
 
     private static void repulse(ServerPlayer p, int age) {
@@ -103,6 +119,16 @@ public final class DoomVisuals {
         double rotation = age * .13;
         ring(p, (3.2 + age * .14) * pulse, p.getY() + .12, NEON, 24, rotation);
         ring(p, (6.2 + age * .07) * pulse, p.getY() + .22, TOXIC, 18, -rotation * 1.35);
+        // Eight rotating infernal spires make the ultimate read as a towering ritual, not a flat puff.
+        for (int pillar=0;pillar<8;pillar++) {
+            double a=rotation+pillar*Math.PI/4;
+            double r=7.3+Math.sin(age*.22+pillar)*.55;
+            double x=p.getX()+Math.cos(a)*r, z=p.getZ()+Math.sin(a)*r;
+            double y=p.getY()+.3+((age*.34+pillar*.43)%5.8);
+            point(p,ParticleTypes.SOUL_FIRE_FLAME,x,y,z);
+            point(p,NEON,x+Math.cos(a)*.12,y+.18,z+Math.sin(a)*.12);
+            if(age%8==0) level(p).sendParticles(ParticleTypes.LARGE_SMOKE,x,y,z,3,.12,.25,.12,.01);
+        }
         for (int i = 0; i < 5; i++) {
             double a = rotation * 2 + i * Math.PI * 2 / 5;
             double r = 2.4 + 2.0 * Math.sin(age * .24 + i);
