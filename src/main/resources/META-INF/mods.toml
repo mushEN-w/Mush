@@ -1,0 +1,21 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="MIT"
+[[mods]]
+modId="doom_mask"
+version="1.0.0"
+displayName="Máscara do Doom"
+authors="Mush"
+description='''Uma máscara arcana com voo, magia tecnológica e legiões espectrais.'''
+[[dependencies.doom_mask]]
+modId="forge"
+mandatory=true
+versionRange="[47,)"
+ordering="NONE"
+side="BOTH"
+[[dependencies.doom_mask]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.20.1,1.21)"
+ordering="NONE"
+side="BOTH"
