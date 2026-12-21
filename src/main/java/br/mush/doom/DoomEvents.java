@@ -1,6 +1,8 @@
 package br.mush.doom;
 
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.particles.DustParticleOptions;
+import org.joml.Vector3f;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.monster.Zombie;
@@ -29,7 +31,9 @@ public class DoomEvents {
         z.setCustomNameVisible(true);
         z.getPersistentData().putUUID("doom_owner",master.getUUID());
         fallen.level().addFreshEntity(z);
-        ((net.minecraft.server.level.ServerLevel)fallen.level()).sendParticles(ParticleTypes.SOUL,fallen.getX(),fallen.getY()+.7,fallen.getZ(),35,.45,.6,.45,.08);
-        ((net.minecraft.server.level.ServerLevel)fallen.level()).sendParticles(ParticleTypes.SCULK_SOUL,fallen.getX(),fallen.getY()+.5,fallen.getZ(),15,.3,.5,.3,.03);
+        ((net.minecraft.server.level.ServerLevel)fallen.level()).sendParticles(new DustParticleOptions(new Vector3f(.12f,1f,.035f),1.5f),fallen.getX(),fallen.getY()+.7,fallen.getZ(),46,.5,.7,.5,.05);
+        ((net.minecraft.server.level.ServerLevel)fallen.level()).sendParticles(ParticleTypes.SCULK_SOUL,fallen.getX(),fallen.getY()+.5,fallen.getZ(),22,.3,.5,.3,.03);
+        ((net.minecraft.server.level.ServerLevel)fallen.level()).sendParticles(ParticleTypes.LARGE_SMOKE,fallen.getX(),fallen.getY()+.15,fallen.getZ(),12,.4,.15,.4,.02);
+        ((net.minecraft.server.level.ServerLevel)fallen.level()).sendParticles(ParticleTypes.PORTAL,fallen.getX(),fallen.getY()+.7,fallen.getZ(),16,.35,.6,.35,.35);
     }
 }
