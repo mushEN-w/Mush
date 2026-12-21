@@ -64,7 +64,7 @@ public record AbilityPacket(int ability) {
         Vec3 start=p.getEyePosition(), dir=p.getLookAngle();
         for(int i=1;i<=18;i++){ Vec3 at=start.add(dir.scale(i*.65)); ((net.minecraft.server.level.ServerLevel)p.level()).sendParticles(NEON,at.x,at.y,at.z,7,.08,.08,.08,.015); ((net.minecraft.server.level.ServerLevel)p.level()).sendParticles(ParticleTypes.WITCH,at.x,at.y,at.z,3,.12,.12,.12,.01); ((net.minecraft.server.level.ServerLevel)p.level()).sendParticles(ParticleTypes.ELECTRIC_SPARK,at.x,at.y,at.z,3,.08,.08,.08,.04); }
         LivingEntity target=p.level().getEntitiesOfClass(LivingEntity.class,p.getBoundingBox().inflate(18),e->e!=p&&!e.isAlliedTo(p)).stream().filter(e->e.getBoundingBox().inflate(.7).clip(start,start.add(dir.scale(18))).isPresent()).min(Comparator.comparingDouble(e->e.distanceToSqr(p))).orElse(null);
-        if(target!=null){target.hurt(p.damageSources().indirectMagic(p,p),12);target.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN,60,1));}
+        if(target!=null){target.hurt(p.damageSources().indirectMagic(p,p),12);target.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN,60,1));target.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.GLOWING,50,0));}
     }
     private static void flightBurst(ServerPlayer p) {
         p.getAbilities().mayfly=true; p.getAbilities().flying=true; p.onUpdateAbilities(); p.setDeltaMovement(p.getLookAngle().scale(1.35).add(0,.45,0));
@@ -80,7 +80,7 @@ public record AbilityPacket(int ability) {
         ((net.minecraft.server.level.ServerLevel)p.level()).sendParticles(ParticleTypes.SOUL_FIRE_FLAME,p.getX(),p.getY()+1,p.getZ(),180,5,2,5,.12);
         ((net.minecraft.server.level.ServerLevel)p.level()).sendParticles(ParticleTypes.PORTAL,p.getX(),p.getY()+1,p.getZ(),120,4,1.5,4,.8);
         ((net.minecraft.server.level.ServerLevel)p.level()).sendParticles(ParticleTypes.ELECTRIC_SPARK,p.getX(),p.getY()+1,p.getZ(),100,4,2,4,.3);
-        for(LivingEntity e:targets){e.hurt(p.damageSources().indirectMagic(p,p),18);e.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.WITHER,100,1));e.push((e.getX()-p.getX())*.35,.45,(e.getZ()-p.getZ())*.35);}
+        for(LivingEntity e:targets){e.hurt(p.damageSources().indirectMagic(p,p),18);e.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.WITHER,100,1));e.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.GLOWING,80,0));e.push((e.getX()-p.getX())*.35,.45,(e.getZ()-p.getZ())*.35);}
         for(int i=0;i<3;i++) raiseDead(p);
     }
     private static void ring(ServerPlayer p, double radius, net.minecraft.core.particles.ParticleOptions type, int count, double speed) {
