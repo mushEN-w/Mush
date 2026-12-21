@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": ["EGE", "IDI", "III"],
+  "key": {
+    "E": {"item": "minecraft:emerald"},
+    "G": {"item": "minecraft:gold_ingot"},
+    "I": {"item": "minecraft:iron_ingot"},
+    "D": {"item": "minecraft:diamond"}
+  },
+  "result": {"item": "doom_mask:mask_of_doom", "count": 1}
+}
